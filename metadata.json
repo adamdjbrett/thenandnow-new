@@ -1,5 +1,0 @@
----
-layout: null
-sitemap: false
----
-{{ nil | scholarly_graph: site | jsonify }}

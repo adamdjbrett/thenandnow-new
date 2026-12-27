@@ -1,0 +1,11 @@
+@charset "utf-8";
+
+$grey-color-light: #e8e8e8;
+$serif: Georgia, Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+
+// Import partials from `sass_dir` (defaults to `_sass`)
+@import
+        "milligram/milligram",
+        "base",
+        "layout"
+;

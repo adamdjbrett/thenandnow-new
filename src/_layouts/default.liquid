@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="{{ site.locale }}" prefix="zotero: http://www.zotero.org/namespaces/export#">
+{% include "head.liquid" %}
+<body>
+  <main class="wrapper h-entry">
+    {% include "header.liquid" %}
+    <div class="container">
+      {{ content }}
+      {% include "footer.liquid" %}
+    </div>
+  </main>
+  {% include "scripts.liquid" %}
+</body>
+</html>

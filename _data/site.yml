@@ -1,0 +1,22 @@
+title: Then & Now
+subtitle: Tracing Dispossession
+description: The Then and Now project examines three case studies of dispossession.
+url: https://thenandnow.us
+email: bob@sullivanclinton.com
+locale: en-US
+logo: /images/logo.png
+analytics: G-KGJ94J6THW
+author:
+  name: Robert Spiegelman
+  url: https://sullivanclinton.com/bio/
+sisters:
+  - name: Sullivan-Clinton
+    url: https://sullivanclinton.com/
+    icon: sullivanclinton
+  - name: Derryveagh Evictions
+    url: https://derryveagh.com/
+    icon: derryveagh
+  - name: Staked Plains
+    url: https://stakedplains.com/
+    icon: stakedplains
+indexnow_key: 29a907192ac64aa4c4490a2f8af026d5

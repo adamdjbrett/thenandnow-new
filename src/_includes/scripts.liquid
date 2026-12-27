@@ -1,0 +1,24 @@
+<script data-cfasync="false">
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", "{{ site.analytics }}");
+
+  // Fetch Analytics on the first interaction, or 5 seconds after load.
+  let analyticsLoaded = false;
+  const loadAnalytics = () => {
+    if (analyticsLoaded) return;
+    analyticsLoaded = true;
+    const script = document.createElement("script");
+    script.src = "https://www.googletagmanager.com/gtag/js?id={{ site.analytics }}";
+    script.async = true;
+    document.head.append(script);
+  };
+  ["pointerdown", "keydown", "scroll"].forEach((name) =>
+    addEventListener(name, loadAnalytics, { once: true, passive: true }));
+
+  addEventListener("load", () => {
+    setTimeout(loadAnalytics, 5000);
+    navigator.serviceWorker?.register("/sw.js");
+  });
+</script>

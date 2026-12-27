@@ -1,0 +1,58 @@
+404 = "404.html"
+
+# Public content: any site, including the three sister sites, may fetch it.
+[[headers]]
+name = "access-control-allow-origin"
+value = "*"
+
+[[headers]]
+name = "referrer-policy"
+value = "strict-origin-when-cross-origin"
+
+[[headers]]
+name = "content-type"
+value = "application/atom+xml; charset=utf-8"
+on = '^/feed\.xml$'
+
+[[headers]]
+name = "content-type"
+value = "application/rss+xml; charset=utf-8"
+on = '^/feed\.rss$'
+
+[[headers]]
+name = "content-type"
+value = "application/feed+json; charset=utf-8"
+on = '^/feed\.json$'
+
+[[headers]]
+name = "content-type"
+value = "application/manifest+json; charset=utf-8"
+on = '^/manifest\.json$'
+
+# Cache-Control. The patterns are mutually exclusive so no path gets two values.
+[[headers]]
+name = "cache-control"
+value = "public, max-age=0, must-revalidate"
+on = '(?:/[^/.]*|\.(?:html|php)|/(?:sw|main)\.js)$'
+
+[[headers]]
+name = "cache-control"
+value = "public, max-age=14400"
+on = '^/pagefind/.+\.(?:css|js)$'
+
+# Image file names under /img/ contain a content hash.
+[[headers]]
+name = "cache-control"
+value = "public, max-age=31536000, immutable"
+on = '^/img/'
+
+[[headers]]
+name = "cache-control"
+value = "public, max-age=2592000"
+on = '^/(?:images/.+|favicon)\.(?:webp|png|jpe?g|gif|ico)$'
+
+# The editor is Pages CMS, set up in .pages.yml.
+[[redirects]]
+from = '^/admin(?:/.*)?$'
+to = "https://app.pagescms.org/adamdjbrett/thenandnow-new/main/collection/posts"
+permanent = false

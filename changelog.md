@@ -1,3 +1,13 @@
+## 2026-12-26 — Eleventy
+
+- Build with Eleventy 3 and Liquid instead of Jekyll. All public URLs, heading ids and feed entry ids stay the same; only `/css/main.css` (now inlined) and the unused `/js/holder.js` are gone.
+- Add search at `/search/`, a web app manifest, a service worker and an offline page.
+- Serve page images as AVIF with a WebP fallback, load the video and Analytics on demand, and set cache lifetimes in `xmit.toml`.
+- Describe the project, Robert Spiegelman and the Indigenous Values Initiative in one Schema.org graph shared by all four sites (`_data/project.yml`).
+- Use New York time for every date.
+- Allow cross-origin reads of every file, and announce the sitemap to IndexNow after each deploy.
+- Correct the intro video link on the About page and the contact links in the privacy policy, and link the sister sites at their https apex addresses.
+
 ## 2026-11-19 — Scholarly metadata and feeds
 
 - Identify the site, its digital humanities research project, creator Robert Spiegelman, and sponsor Indigenous Values Initiative in one linked Schema.org graph. The public pages include Zotero citation tags, Dublin Core fields, and IndieWeb entry and author markup.

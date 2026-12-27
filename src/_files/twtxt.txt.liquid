@@ -1,0 +1,5 @@
+# {{ site.title }}
+# url = {{ site.url }}{{ page.url }}
+{% for post in collections.posts reversed -%}
+{{ post.date | iso }}	{{ post.data.title }} {{ site.url }}{{ post.url }}
+{% endfor -%}

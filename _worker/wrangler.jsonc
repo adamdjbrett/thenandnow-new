@@ -1,0 +1,17 @@
+// Serves the apex and www of the four sites from one Cloudflare cache. Deploy: npx wrangler deploy
+{
+  "name": "then-and-now-hosts",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "thenandnow.us/*", "zone_name": "thenandnow.us" },
+    { "pattern": "www.thenandnow.us/*", "zone_name": "thenandnow.us" },
+    { "pattern": "sullivanclinton.com/*", "zone_name": "sullivanclinton.com" },
+    { "pattern": "www.sullivanclinton.com/*", "zone_name": "sullivanclinton.com" },
+    { "pattern": "derryveagh.com/*", "zone_name": "derryveagh.com" },
+    { "pattern": "www.derryveagh.com/*", "zone_name": "derryveagh.com" },
+    { "pattern": "stakedplains.com/*", "zone_name": "stakedplains.com" },
+    { "pattern": "www.stakedplains.com/*", "zone_name": "stakedplains.com" }
+  ]
+}

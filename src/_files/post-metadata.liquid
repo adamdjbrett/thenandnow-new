@@ -1,0 +1,5 @@
+---
+pagination: { data: collections.posts, size: 1, alias: post }
+permalink: "{{ post.url }}metadata.json"
+---
+{{ post | record: site | graph: site, project }}

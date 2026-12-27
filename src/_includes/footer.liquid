@@ -1,0 +1,35 @@
+<footer class="site-footer">
+  <h2 class="footer-heading">{{ site.title | escape }}</h2>
+
+  <div class="row">
+    <div class="column">
+      <ul class="contact-list">
+        <li>{{ site.subtitle }}</li>
+        <li><!--email_off--><a href="mailto:{{ site.email }}">{{ site.email }}</a><!--/email_off--></li>
+      </ul>
+    </div>
+
+    <div class="column">
+      <ul class="social-media-list">
+        {%- for sister in site.sisters %}
+        {%- assign icon = "icons/" | append: sister.icon | append: ".liquid" %}
+        <li>
+          <a href="{{ sister.url }}">
+            <span class="icon icon--{{ sister.icon }}">{% include icon %}</span>
+            <span class="username">{{ sister.name }}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+
+    <div class="column">
+      <p>{{ site.description }}</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="column">
+      <p>&copy; {{ "now" | date: "%Y" }} All content Copyright <a class="p-author h-card h-author" rel="author" href="{{ site.author.url }}">{{ site.author.name }}</a>. Website developed by <a href="https://adamdjbrett.com" target="_blank" rel="noopener">Adam DJ Brett</a>.</p>
+    </div>
+  </div>
+</footer>

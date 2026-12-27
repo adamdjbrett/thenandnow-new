@@ -1,0 +1,43 @@
+# Pages CMS: https://pagescms.org/docs/configuration/
+# Bodies are edited as Markdown source, because many contain Liquid tags and HTML.
+
+settings:
+  content:
+    merge: true # keep front matter that is not listed below, such as redirect_from and header
+
+media:
+  - name: images
+    label: Images
+    input: src/static/images
+    output: /images
+    categories: [image]
+    rename: safe
+
+content:
+  - name: posts
+    label: Case studies
+    type: collection
+    path: src/_posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    subfolders: false
+    exclude: [_posts.json]
+    view: { fields: [title, date], primary: title }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date }
+      - { name: preview, label: Logo, type: image }
+      - { name: permalink, label: Address, type: string, required: true, description: 'For example /about/. Changing it breaks existing links.' }
+      - { name: body, label: Body, type: code, options: { format: markdown } }
+
+  - name: pages
+    label: Pages
+    type: collection
+    path: src/_pages
+    filename: '{primary}.md'
+    exclude: [_pages.json]
+    view: { fields: [title, permalink], primary: title }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Description, type: text }
+      - { name: permalink, label: Address, type: string, required: true, description: 'For example /about/. Changing it breaks existing links.' }
+      - { name: body, label: Body, type: code, options: { format: markdown } }

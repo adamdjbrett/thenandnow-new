@@ -1,0 +1,33 @@
+---
+layout: default
+permalink: /
+video:
+  poster: /images/video-poster.webp
+  webm: /videos/introduction.webm
+  mp4: /videos/introduction.mp4
+  ogg: /videos/introduction.ogg
+---
+<div class="e-content">
+  <h1 class="visually-hidden">{{ site.title }}</h1>
+  <section class="video-hero">
+    <div class="video-container">
+      <video controls preload="none" width="464" height="338" poster="{{ video.poster }}" aria-label="Introduction to {{ site.title | escape }}">
+        <source src="{{ video.webm }}" type="video/webm">
+        <source src="{{ video.mp4 }}" type="video/mp4">
+        <source src="{{ video.ogg }}" type="video/ogg">
+        <p>Your browser doesn't support HTML5 video. Here is a <a href="{{ video.mp4 }}">link to the video</a> instead.</p>
+      </video>
+    </div>
+  </section>
+
+  <div class="row">
+    {%- for post in collections.posts reversed %}
+    <div class="column column-33">
+      <div class="preview-panel">
+        <a href="{{ post.url }}"><img src="{{ post.data.preview }}" alt="{{ post.data.title | escape }}" sizes="201px"></a>
+        <div class="post-title">{{ post.data.title }}</div>
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+</div>

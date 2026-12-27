@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.locale }}">
+  <generator uri="https://www.11ty.dev/">Eleventy</generator>
+  <link href="{{ site.url }}{{ page.url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ site.url }}/" rel="alternate" type="text/html" hreflang="{{ site.locale }}"/>
+  <updated>{{ collections.posts.last.date | iso }}</updated>
+  <id>{{ site.url }}{{ page.url }}</id>
+  <title>{{ site.title | xml_escape }}</title>
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  <author><name>{{ site.author.name }}</name><uri>{{ site.author.url }}</uri></author>
+  {%- for post in collections.posts reversed %}
+  <entry>
+    <title>{{ post.data.title | xml_escape }}</title>
+    <link href="{{ site.url }}{{ post.url }}" rel="alternate" type="text/html"/>
+    <id>{{ site.url }}/{{ post.fileSlug }}</id>
+    <published>{{ post.date | iso }}</published>
+    <updated>{{ post.date | iso }}</updated>
+    <author><name>{{ site.author.name }}</name><uri>{{ site.author.url }}</uri></author>
+    <summary>{{ post.templateContent | plainText | xml_escape }}</summary>
+    <content type="html" xml:base="{{ site.url }}{{ post.url }}">{{ post.templateContent | xml_escape }}</content>
+  </entry>
+  {%- endfor %}
+</feed>

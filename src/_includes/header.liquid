@@ -1,0 +1,11 @@
+<header class="site-header">
+  <a class="site-title{% if page.url == '/' %} u-url p-name{% endif %}" href="/"><img src="/images/logo.png" alt="{{ site.title | escape }}" loading="eager" fetchpriority="{% if page.url == '/' %}auto{% else %}high{% endif %}" sizes="(min-width: 463px) 463px, 100vw"></a>
+
+  <nav class="navbar">
+    <ul>
+      <li class="nav-item"><a href="/">HOME</a></li>
+      <li class="nav-item"><a href="/about/">ABOUT</a></li>
+      <li class="nav-item"><a href="/search/">SEARCH</a></li>
+    </ul>
+  </nav>
+</header>
